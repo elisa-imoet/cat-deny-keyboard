@@ -19,6 +19,9 @@ def main():
     output_directory = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(output_directory, exist_ok=True)
     target = os.path.join(output_directory, "entry.png")
+    size = os.path.getsize(source)
+    if size > 1048576:
+        raise SystemExit(f"gate: entry.png must be at most 1 MiB, got {size}")
     shutil.copyfile(source, target)
     print(f"wrote {target} ({os.path.getsize(target)} bytes)")
 
